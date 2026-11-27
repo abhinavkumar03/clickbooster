@@ -17,7 +17,7 @@
   }
 
   .hero {
-    padding: 28px 0 44px
+    padding: 28px 0 0px
   }
 
   .hero-grid {
@@ -73,8 +73,35 @@
     font-size: .82rem
   }
 
+  .hero .cta-row [data-cta="hero"],
+  .final .cta-row [data-cta="final"],
+  .menu .menu-cta {
+    display: none;
+  }
+
+  /* Keep bottom sticky CTA visible */
+  .sticky-cta {
+    display: block;
+  }
+
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
   .hero-visual {
-    display: none
+    display: block;
+    order: -1;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .hero-copy {
+    order: 0;
+    width: 100%;
   }
 
   .hero-illustration {
