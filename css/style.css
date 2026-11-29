@@ -1106,7 +1106,7 @@ textarea:focus {
   border-radius: 50%;
   background: #fff;
   color: var(--navy);
-  box-shadow: 0 4px 16px rgba(14, 22, 53, .16);
+  /* box-shadow: 0 4px 16px rgba(14, 22, 53, .16); */
   display: grid;
   place-items: center;
   cursor: pointer
@@ -1116,7 +1116,7 @@ textarea:focus {
 .consult-modal__close::after {
   content: "";
   position: absolute;
-  width: 18px;
+  width: 12px;
   height: 2px;
   background: var(--navy);
   border-radius: 2px
@@ -1185,7 +1185,7 @@ textarea:focus {
 }
 
 .consult-modal__content {
-  padding: 38px 38px 28px
+  padding: 28px 28px 28px
 }
 
 .consult-modal__eyebrow {
@@ -1212,7 +1212,7 @@ textarea:focus {
 }
 
 .popup-field {
-  margin-bottom: 11px
+  margin-bottom: 5px
 }
 
 .popup-field label {

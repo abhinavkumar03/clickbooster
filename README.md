@@ -62,12 +62,21 @@ CREATE TABLE leads (
 );
 ```
 
-For an existing table, run:
+For an existing table, only run these columns if you need to store the corresponding attribution data:
 
 ```sql
 ALTER TABLE leads
-  ADD COLUMN form_type VARCHAR(10) NOT NULL DEFAULT 'unknown' AFTER requirements;
+  ADD COLUMN form_type VARCHAR(10) NOT NULL DEFAULT 'unknown' AFTER requirements,
+  ADD COLUMN fbclid VARCHAR(200) NULL,
+  ADD COLUMN an VARCHAR(100) NULL,
+  ADD COLUMN meta_source VARCHAR(10) NOT NULL DEFAULT '0',
+  ADD COLUMN event_id VARCHAR(100) NULL;
+
+ALTER TABLE leads
+  ADD UNIQUE INDEX uq_leads_event_id (event_id);
 ```
+
+`lead_event_id` is also supported as an alternate event-ID column name. Do not add these columns unless confirmed against the live Hostinger table structure. The PHP endpoint detects existing `form_type`, `fbclid`, `an`, `meta_source`, `event_id`, or `lead_event_id` columns and inserts into them when available.
 
 5. Put the real values in `db-config.php`. Never put database credentials in `js/`, `index.html`, or GitHub.
 6. Best practice: upload `db-config.php` one directory outside `public_html`. `submit.php` automatically checks both `public_html/db-config.php` and the parent directory. If you use the parent directory, do not create the public copy.

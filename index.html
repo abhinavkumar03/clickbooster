@@ -101,26 +101,46 @@
 
   <main id="main">
     <!-- A. HERO -->
+
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="pill"><svg class="ic" aria-hidden="true">
+          <p class="pill">
+            <svg class="ic" aria-hidden="true">
               <use href="#i-check" />
-            </svg>FREE 15–20 Minute Business Growth Consultation</p>
-          <h1>Turn Your Business Potential Into Digital Growth.</h1>
-          <p class="lead">We help businesses build a stronger digital presence through strategic marketing, professional
-            websites, creative content and technology solutions.</p>
+            </svg>
+            <span id="hero-pill">FREE 15–20 Minute Business Growth Consultation</span>
+          </p>
+
+          <h1 id="hero-heading">
+            Turn Your Business Potential Into Digital Growth.
+          </h1>
+
+          <p class="lead" id="hero-description">
+            We help businesses build a stronger digital presence through strategic marketing,
+            professional websites, creative content and technology solutions.
+          </p>
+
           <div class="cta-row">
-            <a href="#consultation" class="btn btn-primary btn-lg" data-cta="hero">Book Your FREE Consultation</a>
-            <a href="#services" class="btn btn-ghost btn-lg">Explore Our Services</a>
+            <a href="#consultation" class="btn btn-primary btn-lg" data-cta="hero" id="hero-cta">
+              Book Your FREE Consultation
+            </a>
+            <a href="#services" class="btn btn-ghost btn-lg">
+              Explore Our Services
+            </a>
           </div>
-          <p class="micro">No obligation. Talk through your goals with our team.</p>
+
+          <p class="micro">
+            No obligation. Talk through your goals with our team.
+          </p>
         </div>
+
         <div class="hero-visual" aria-hidden="true">
           <img class="hero-illustration" src="assets/hero.png" alt="" width="1535" height="1024" fetchpriority="high">
         </div>
       </div>
     </section>
+
 
     <!-- B. CHALLENGES -->
     <section class="sec" id="challenges">
@@ -319,7 +339,7 @@
               name="name" type="text" autocomplete="name" required maxlength="80">
             <p class="err" id="name-err" role="alert"></p>
           </div>
-          <div class="field"><label for="phone">Indian Mobile Number <span aria-hidden="true">*</span></label>
+          <div class="field"><label for="phone">Mobile Number <span aria-hidden="true">*</span></label>
             <div class="phone-in"><span>+91</span><input id="phone" name="phone" type="tel" inputmode="numeric"
                 autocomplete="tel-national" placeholder="10-digit number" required maxlength="20"></div>
             <p class="err" id="phone-err" role="alert"></p>
@@ -342,13 +362,12 @@
             </select>
             <p class="err" id="service-err" role="alert"></p>
           </div>
-          <div class="field"><label for="url">Website / Instagram URL</label><input id="url"
-              name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com or @yourhandle"
-              maxlength="200">
+          <div class="field"><label for="url">Website / Instagram URL</label><input id="url" name="url" type="text"
+              inputmode="url" autocomplete="url" placeholder="yourbusiness.com or @yourhandle" maxlength="200">
             <p class="err" id="url-err" role="alert"></p>
           </div>
-          <div class="field"><label for="requirements">Business Requirements</label><textarea
-              id="requirements" name="requirements" rows="3" maxlength="1000"></textarea></div>
+          <div class="field"><label for="requirements">Business Requirements</label><textarea id="requirements"
+              name="requirements" rows="3" maxlength="1000"></textarea></div>
           <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website_hp" tabindex="-1"
                 autocomplete="off"></label></div>
           <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn"><span class="btn-t">Book My FREE
@@ -471,17 +490,16 @@
         </div>
       </div>
       <div class="consult-modal__content">
-        <p class="consult-modal__eyebrow">Let’s grow your business</p>
+        <!-- <p class="consult-modal__eyebrow">Let’s grow your business</p> -->
         <h2 id="consultModalTitle">Book a free consultation</h2>
-        <p>Share a few details and our team will call you to find the best next step.</p>
+        <p><small>Share a few details and our team will call you to find the best next step.</small></p>
         <form id="popupLeadForm" class="popup-form" novalidate>
           <input type="hidden" name="form_type" value="popup">
           <div class="popup-field"><label for="popup-name">Full Name <span aria-hidden="true">*</span></label><input
               id="popup-name" name="name" type="text" autocomplete="name" required maxlength="80">
             <p class="err" id="popup-name-err" role="alert"></p>
           </div>
-          <div class="popup-field"><label for="popup-phone">Indian Mobile Number <span
-                aria-hidden="true">*</span></label>
+          <div class="popup-field"><label for="popup-phone">Mobile Number <span aria-hidden="true">*</span></label>
             <div class="popup-phone"><span>+91</span><input id="popup-phone" name="phone" type="tel" inputmode="numeric"
                 autocomplete="tel-national" placeholder="10-digit number" required maxlength="20"></div>
             <p class="err" id="popup-phone-err" role="alert"></p>
@@ -506,19 +524,18 @@
             <p class="err" id="popup-service-err" role="alert"></p>
           </div>
           <div class="popup-field"><label for="popup-url">Website / Instagram URL
-             </label><input id="popup-url" name="url" type="text" inputmode="url"
-              autocomplete="url" placeholder="yourbusiness.com or @yourhandle" maxlength="200">
+            </label><input id="popup-url" name="url" type="text" inputmode="url" autocomplete="url"
+              placeholder="yourbusiness.com or @yourhandle" maxlength="200">
             <p class="err" id="popup-url-err" role="alert"></p>
           </div>
           <div class="popup-field"><label for="popup-requirements">Business Requirements
-             </label><textarea id="popup-requirements" name="requirements" rows="3"
-              maxlength="1000"></textarea></div>
+            </label><textarea id="popup-requirements" name="requirements" rows="2" maxlength="1000"></textarea></div>
           <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website_hp" tabindex="-1"
                 autocomplete="off"></label></div>
           <button type="submit" class="btn btn-primary btn-lg btn-block popup-submit"><span
               class="popup-submit-text">Book My FREE Consultation</span><span class="spin"
               aria-hidden="true"></span></button>
-          <p class="micro">No obligation. We respect your privacy.</p>
+          <!-- <p class="micro">No obligation. We respect your privacy.</p> -->
           <div class="popup-status status" role="status" aria-live="polite" tabindex="-1"></div>
         </form>
       </div>

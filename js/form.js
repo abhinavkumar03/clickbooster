@@ -4,6 +4,45 @@
   var form = document.getElementById('leadForm'); if (!form) return;
   var btn = document.getElementById('submitBtn'), status = document.getElementById('formStatus');
   var C = window.CB_CONFIG, submitting = false;
+  var adService = new URLSearchParams(location.search).get('service');
+  var preselectedService = adService === 'marketing' ? 'Digital Marketing' :
+                           adService === 'development' ? 'Website Development' : '';
+  if (preselectedService) {
+    var mainService = form.elements.service;
+    var popupService = document.getElementById('popup-service');
+    if (mainService) mainService.value = preselectedService;
+    if (popupService) popupService.value = preselectedService;
+  }
+
+  // ---------- Dynamic hero content based on ad service ----------
+var heroContent = {
+  marketing: {
+    pill: 'FREE 15–20 Minute Business Growth Consultation',
+    heading: 'Turn Your Business Potential Into Digital Growth.',
+    description: 'We help businesses build a stronger digital presence through strategic marketing, professional websites, creative content and technology solutions.',
+    cta: 'Book Your FREE Consultation'
+  },
+  development: {
+    pill: 'FREE 15–20 Minute Website Development Consultation',
+    heading: 'Build a Professional Website That Grows Your Business.',
+    description: 'Get a modern, responsive and professional website designed to strengthen your online presence, showcase your services and help you reach more customers.',
+    cta: 'Book Your FREE Website Consultation'
+  }
+};
+
+var hero = heroContent[adService];
+
+if (hero) {
+  var pill = document.getElementById('hero-pill');
+  var heading = document.getElementById('hero-heading');
+  var description = document.getElementById('hero-description');
+  var cta = document.getElementById('hero-cta');
+
+  if (pill) pill.textContent = hero.pill;
+  if (heading) heading.textContent = hero.heading;
+  if (description) description.textContent = hero.description;
+  if (cta) cta.textContent = hero.cta;
+}
 
   function normPhone(v) {
     var d = v.replace(/[\s\-().]/g, '').replace(/^\+?91/, '').replace(/^0+/, '');
@@ -62,8 +101,14 @@
     }
 
     var utm = window.CBGetUTM ? window.CBGetUTM() : {};
+    var ad = window.CBGetAdAttribution ? window.CBGetAdAttribution() : {};
+    var eventId = 'cb_lead_' + Date.now() + '_' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
     var payload = {
       form_type: 'main',
+      event_id: eventId,
+      fbclid: ad.fbclid || '',
+      an: ad.an || '',
+      meta_source: window.CBIsMetaSource ? (window.CBIsMetaSource() ? '1' : '0') : '0',
       name: form.elements.name.value.trim(),
       phone: '+91' + normPhone(form.elements.phone.value),
       business: form.elements.business.value.trim(),
@@ -85,10 +130,12 @@
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
     }).then(function (res) {
-      if (!(res.ok && res.j && res.j.success === true)) throw new Error((res.j && res.j.message) || 'Submission failed');
-      // Success is confirmed by the server only. Lead fires once.
+      if (!(res.ok && res.j && res.j.success === true && res.j.lead_saved === true)) {
+        throw new Error((res.j && res.j.message) || 'Submission failed');
+      }
+      // Server confirmed a saved lead. Lead fires once with the matching event ID.
       var metaSource = window.CBIsMetaSource ? window.CBIsMetaSource() : false;
-      window.CBTrack && window.CBTrack('Lead', { content_name: payload.service, currency: 'INR', content_category: 'normal_consultation_form', source: metaSource ? 'meta_ads' : 'organic_or_other' }, { once: true, metaOnly: true });
+      window.CBTrack && window.CBTrack('Lead', { content_name: payload.service, currency: 'INR', content_category: 'normal_consultation_form', source: metaSource ? 'meta_ads' : 'organic_or_other' }, { once: true, eventId: payload.event_id });
       form.reset();
       show('ok', msg('Thank you, your enquiry has been received.', 'Our team will contact you shortly to discuss your free consultation. We will confirm a time with you directly.'));
     }).catch(function (err) {
@@ -153,15 +200,28 @@
     b.textContent = title; p.textContent = text; p.style.margin = '4px 0 0'; wrap.appendChild(b); wrap.appendChild(p); box.appendChild(wrap); box.focus();
   }
 
+  var adService = new URLSearchParams(location.search).get('service');
+  var preselectedService = adService === 'marketing' ? 'Digital Marketing' :
+                           adService === 'development' ? 'Website Development' : '';
+  if (preselectedService) {
+    var popupService = document.getElementById('popup-service');
+    if (popupService) popupService.value = preselectedService;
+  }
+
   popup.addEventListener('submit', function (ev) {
     ev.preventDefault(); if (submitting) return;
-    var ok = ['name', 'phone', 'business', 'service', 'url'].map(check).every(Boolean);
+    var ok = ['name', 'phone', 'business', 'service', 'url'].map(check). every(Boolean);
     if (!ok) { var first = popup.querySelector('.invalid'); if (first) first.focus(); return; }
     if (!C.formEndpoint) { status('bad', 'Form not connected yet', 'Please use the main consultation form or WhatsApp.'); return; }
 
     var utm = window.CBGetUTM ? window.CBGetUTM() : {}, metaSource = window.CBIsMetaSource ? window.CBIsMetaSource() : false;
+    var ad = window.CBGetAdAttribution ? window.CBGetAdAttribution() : {};
+    var eventId = 'cb_lead_' + Date.now() + '_' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
     var payload = {
       form_type: 'popup',
+      event_id: eventId,
+      fbclid: ad.fbclid || '',
+      an: ad.an || '',
       name: popup.elements.name.value.trim(), phone: '+91' + normPhone(popup.elements.phone.value),
       business: popup.elements.business.value.trim(), service: popup.elements.service.value,
       url: popup.elements.url.value.trim(), requirements: popup.elements.requirements.value.trim(), website_hp: popup.elements.website_hp.value,
@@ -173,9 +233,9 @@
     fetch(C.formEndpoint, { method: 'POST', headers: {'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return {ok:r.ok,j:j}; }); })
       .then(function (res) {
-        if (!(res.ok && res.j && res.j.success === true)) throw new Error((res.j && res.j.message) || 'Submission failed');
+        if (!(res.ok && res.j && res.j.success === true && res.j.lead_saved === true)) throw new Error((res.j && res.j.message) || 'Submission failed');
         var params = { content_name: payload.service, currency: 'INR', content_category: 'popup_consultation', source: metaSource ? 'meta_ads' : 'organic_or_other' };
-        window.CBTrack && window.CBTrack('Lead', params, { once: true, metaOnly: true });
+        window.CBTrack && window.CBTrack('Lead', params, { once: true, eventId: payload.event_id });
         try { sessionStorage.setItem('cb_popup_closed', '1'); } catch (e) {}
         popup.reset(); status('ok', 'Your consultation request is received.', 'Our team will contact you shortly to confirm a convenient time.');
         setTimeout(closeModal, 2600);

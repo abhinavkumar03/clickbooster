@@ -6,7 +6,7 @@ window.CB_CONFIG = {
   whatsappNumber: '',
   whatsappMessage: 'Hi Click Booster, I would like a free business growth consultation.',
   // Tracking IDs. Leave empty to disable. Never commit placeholder values.
-  metaPixelId: '1698748698707911',
+  metaPixelId: '2144796076405156',
   ga4Id: '',
   gtmId: '',
   // Contact details shown in footer. Empty keeps the placeholder text.
@@ -48,9 +48,8 @@ window.CB_CONFIG = {
       try { if (sessionStorage.getItem('cb_ev_' + key)) return false; sessionStorage.setItem('cb_ev_' + key, '1'); } catch (e) {}
       fired[key] = true;
     }
-    var eventId = 'cb_' + name + '_' + Date.now();
-    var metaEligible = !(opts && opts.metaOnly) || (window.CBIsMetaSource ? window.CBIsMetaSource() : true);
-    if (window.fbq && metaEligible) window.fbq('track', name, params || {}, { eventID: eventId });
+    var eventId = (opts && opts.eventId) || 'cb_' + name + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    if (window.fbq) window.fbq('track', name, params || {}, { eventID: eventId });
     if (window.gtag) window.gtag('event', GA[name] || name, params || {});
     window.dataLayer.push({ event: GA[name] || name, meta_event_id: eventId, params: params || {} });
     return true;
@@ -65,6 +64,18 @@ window.CB_CONFIG = {
     return out;
   };
   try { var u = window.CBGetUTM(); if (UTM.some(function (k) { return u[k]; })) sessionStorage.setItem('cb_utm', JSON.stringify(u)); } catch (e) {}
+
+  var AD_ATTRIBUTION = ['fbclid', 'an'];
+  window.CBGetAdAttribution = function () {
+    var out = {}, q = new URLSearchParams(location.search), stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem('cb_ad_attribution') || '{}'); } catch (e) {}
+    AD_ATTRIBUTION.forEach(function (k) { out[k] = q.get(k) || stored[k] || ''; });
+    return out;
+  };
+  try {
+    var ad = window.CBGetAdAttribution();
+    if (ad.fbclid || ad.an) sessionStorage.setItem('cb_ad_attribution', JSON.stringify(ad));
+  } catch (e) {}
 
   window.CBIsMetaSource = function () {
     var utm = window.CBGetUTM ? window.CBGetUTM() : {};
